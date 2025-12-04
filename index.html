@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Executive Chef Mark Mikealson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        chef: {
+                            black: '#121212',
+                            charcoal: '#1e1e1e',
+                            gold: '#C5A059',
+                            goldhover: '#b08d4b',
+                            gray: '#a1a1a1'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gold-gradient {
+            background: linear-gradient(135deg, #C5A059 0%, #E6C888 50%, #C5A059 100%);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #121212;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C5A059;
+        }
+    </style>
+</head>
+<body class="bg-chef-black text-white font-sans antialiased overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-chef-black/95 border-b border-white/5 backdrop-blur-sm transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="text-2xl font-serif font-bold text-white tracking-wider">CHAOS CATERING<span class="text-chef-gold">.</span>
+                </div>
+                <div class="hidden md:flex space-x-8 text-sm tracking-widest uppercase">
+                    <a href="#about" class="hover:text-chef-gold transition-colors duration-300">The Chef</a>
+                    <a href="#philosophy" class="hover:text-chef-gold transition-colors duration-300">Philosophy</a>
+                    <a href="#menu" class="hover:text-chef-gold transition-colors duration-300">Signature</a>
+                    <a href="#contact" class="px-6 py-2 border border-chef-gold text-chef-gold hover:bg-chef-gold hover:text-chef-black transition-all duration-300">Reserve</a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-white" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-chef-black border-b border-white/10 absolute w-full">
+            <div class="px-4 pt-2 pb-6 space-y-2 text-center">
+                <a href="#about" class="block py-3 hover:text-chef-gold">The Chef</a>
+                <a href="#philosophy" class="block py-3 hover:text-chef-gold">Philosophy</a>
+                <a href="#menu" class="block py-3 hover:text-chef-gold">Signature</a>
+                <a href="#contact" class="block py-3 text-chef-gold">Reserve</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen min-h-[800px] flex items-center justify-center overflow-hidden">
+        <!-- Background Overlay -->
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1577106263724-2c8e03bfe9f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80')] bg-cover bg-center opacity-30"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-chef-black via-chef-black/50 to-transparent"></div>
+        
+        <div class="relative z-10 container mx-auto px-6 text-center reveal active">
+            <p class="text-chef-gold tracking-[0.3em] uppercase text-sm md:text-base mb-6 animate-pulse">Executive Chef</p>
+            <h1 class="text-5xl md:text-8xl font-serif font-bold mb-8 leading-tight">
+                Mark <br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">Mikealson</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-gray-400 text-lg md:text-xl font-light leading-relaxed mb-12">
+                Orchestrating a symphony of flavors where tradition meets avant-garde innovation.
+            </p>
+            <div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+                <a href="#menu" class="group relative px-8 py-3 bg-chef-gold text-chef-black font-bold tracking-wider overflow-hidden">
+                    <span class="relative z-10 group-hover:text-white transition-colors duration-300">VIEW MENU</span>
+                    <div class="absolute inset-0 bg-black transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300 ease-out"></div>
+                </a>
+                <a href="#about" class="flex items-center gap-2 text-white hover:text-chef-gold transition-colors duration-300">
+                    <span class="tracking-widest text-sm uppercase border-b border-transparent hover:border-chef-gold pb-1">Discover More</span>
+                    <!-- FIX: Separated data-lucide and class attributes -->
+                    <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-chef-black relative">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <!-- Image Container -->
+                <div class="w-full lg:w-1/2 relative reveal">
+                    <div class="relative z-10 border border-white/10 p-2 bg-white/5">
+                        <!-- Updated to use the specific uploaded profile image -->
+                        <img src="https://i.imgur.com/TD4yWAS.png" 
+                             alt="Chef Mark Mikealson" 
+                             class="w-full h-[600px] object-cover object-top grayscale hover:grayscale-0 transition-all duration-700 ease-in-out shadow-2xl"
+                        >
+                    </div>
+                    <!-- Decorative Element -->
+                    <div class="absolute -bottom-6 -right-6 w-32 h-32 border-b-2 border-r-2 border-chef-gold opacity-50"></div>
+                    <div class="absolute -top-6 -left-6 w-32 h-32 border-t-2 border-l-2 border-chef-gold opacity-50"></div>
+                </div>
+
+                <!-- Text Content -->
+                <div class="w-full lg:w-1/2 reveal">
+                    <h2 class="text-4xl md:text-5xl font-serif mb-8">The Art of <span class="text-chef-gold italic">Precision</span></h2>
+                    <p class="text-chef-gray mb-6 leading-relaxed">
+                        With over two decades of culinary mastery, Executive Chef Mark Mikealson has defined his career through an relentless pursuit of perfection. From the bustling kitchens of Paris to the innovative food scenes of Tokyo, his journey is etched in every dish he creates.
+                    </p>
+                    <p class="text-chef-gray mb-10 leading-relaxed">
+                        "Food is not merely sustenance; it is a narrative. Every ingredient tells a story of its origin, and my role is to weave these stories into a coherent, unforgettable experience for the guest."
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-8 mb-10">
+                        <div>
+                            <span class="block text-3xl font-serif text-white mb-2">20+</span>
+                            <span class="text-sm text-chef-gold tracking-widest uppercase">Years Experience</span>
+                        </div>
+                        <div>
+                            <span class="block text-3xl font-serif text-white mb-2">30+</span>
+                            <span class="text-sm text-chef-gold tracking-widest uppercase">Signature Dishes</span>
+                        </div>
+                    </div>
+
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Signature_sample.svg" alt="Signature" class="h-12 invert opacity-60">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy Grid -->
+    <section id="philosophy" class="py-24 bg-chef-charcoal relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-5" style="background-image: radial-gradient(#C5A059 1px, transparent 1px); background-size: 30px 30px;"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-20 reveal">
+                <span class="text-chef-gold text-sm tracking-[0.3em] uppercase block mb-4">Core Values</span>
+                <h2 class="text-4xl font-serif">Culinary Philosophy</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <!-- Card 1 -->
+                <div class="group p-8 border border-white/5 hover:border-chef-gold/30 bg-chef-black transition-all duration-500 reveal">
+                    <div class="mb-6 text-chef-gold">
+                        <i data-lucide="leaf" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-serif mb-4 group-hover:text-chef-gold transition-colors">Sustainability</h3>
+                    <p class="text-chef-gray text-sm leading-relaxed">
+                        Honoring the earth by sourcing local, seasonal ingredients. Mother Nature is the true artist i`m merely a cook.
+                    </p>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="group p-8 border border-white/5 hover:border-chef-gold/30 bg-chef-black transition-all duration-500 reveal" style="transition-delay: 100ms;">
+                    <div class="mb-6 text-chef-gold">
+                        <i data-lucide="flask-conical" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-serif mb-4 group-hover:text-chef-gold transition-colors">Innovation</h3>
+                    <p class="text-chef-gray text-sm leading-relaxed">
+                        Adaption and boldness equates to trend setting and poetry on a plate.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group p-8 border border-white/5 hover:border-chef-gold/30 bg-chef-black transition-all duration-500 reveal" style="transition-delay: 200ms;">
+                    <div class="mb-6 text-chef-gold">
+                        <i data-lucide="utensils-crossed" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-serif mb-4 group-hover:text-chef-gold transition-colors">Heritage</h3>
+                    <p class="text-chef-gray text-sm leading-relaxed">
+                        Self taught flavour pairing and techniques, serving as the canvas for contemporary artistic expression.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signature Menu -->
+    <section id="menu" class="py-24 bg-chef-black">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 reveal">
+                <div>
+                    <span class="text-chef-gold text-sm tracking-[0.3em] uppercase block mb-4">Selection</span>
+                    <h2 class="text-4xl font-serif">Signature Dishes</h2>
+                </div>
+                <!-- Removed: Download Full Menu (PDF) link -->
+            </div>
+
+            <div class="space-y-6">
+                <!-- Item 1 -->
+                <div class="group flex flex-col md:flex-row items-center gap-8 p-6 hover:bg-white/5 transition-colors duration-300 rounded-lg reveal">
+                    <div class="w-full md:w-48 h-32 overflow-hidden rounded">
+                        <img src="https://i.imgur.com/ogjKBNu.png" alt="3way cala" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="flex-1 text-center md:text-left">
+                        <div class="flex flex-col md:flex-row justify-between items-baseline mb-2">
+                            <h3 class="text-xl font-serif text-white">Trio of calamari</h3>
+                            <!-- Price removed -->
+                        </div>
+                        <p class="text-chef-gray text-sm italic mb-3">Salt and Pepper Calamari: Delicate rings, flash-fried to a golden crisp, seasoned with pepper and served with a Lime Aioli.</p>
+                        <div class="flex gap-2 justify-center md:justify-start">
+                            <span class="text-[10px] uppercase tracking-wider px-2 py-1 border border-white/10 rounded text-gray-500">GF</span>
+                            <span class="text-[10px] uppercase tracking-wider px-2 py-1 border border-white/10 rounded text-gray-500">Starter</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="group flex flex-col md:flex-row items-center gap-8 p-6 hover:bg-white/5 transition-colors duration-300 rounded-lg reveal">
+                    <div class="w-full md:w-48 h-32 overflow-hidden rounded">
+                        <img src="https://i.imgur.com/TyzxEcM.png" alt="PRAWNS" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="flex-1 text-center md:text-left">
+                        <div class="flex flex-col md:flex-row justify-between items-baseline mb-2">
+                            <h3 class="text-xl font-serif text-white">Mozambique Flame-Grilled Prawns.</h3>
+                            <!-- Price removed -->
+                        </div>
+                        <p class="text-chef-gray text-sm italic mb-3">a vibrant infusion of garlic, fresh lemon, white wine, and pili pili chillies.</p>
+                        <div class="flex gap-2 justify-center md:justify-start">
+                            <span class="text-[10px] uppercase tracking-wider px-2 py-1 border border-white/10 rounded text-gray-500">Seafood</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="group flex flex-col md:flex-row items-center gap-8 p-6 hover:bg-white/5 transition-colors duration-300 rounded-lg reveal">
+                    <div class="w-full md:w-48 h-32 overflow-hidden rounded">
+                        <img src="https://i.imgur.com/KZPo4u7.png" alt="Steak tara" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="flex-1 text-center md:text-left">
+                        <div class="flex flex-col md:flex-row justify-between items-baseline mb-2">
+                            <h3 class="text-xl font-serif text-white">Steak à la Tartare</h3>
+                            <!-- Price removed -->
+                        </div>
+                        <p class="text-chef-gray text-sm italic mb-3">seasoned raw beef, served with the traditional accompaniments of capers, cornichons, and grilled sourdough.</p>
+                        <div class="flex gap-2 justify-center md:justify-start">
+                            <span class="text-[10px] uppercase tracking-wider px-2 py-1 border border-white/10 rounded text-gray-500">Raw Beef</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial/Press -->
+    <section class="py-20 bg-white text-chef-black">
+        <div class="container mx-auto px-6 text-center">
+            <i data-lucide="quote" class="w-12 h-12 mx-auto mb-8 text-chef-gold opacity-50"></i>
+            <h3 class="text-2xl md:text-4xl font-serif max-w-4xl mx-auto leading-relaxed mb-8">
+                "Chef Mikealson doesn't just cook he create.A dining experience that lingers in the memory long after the last bite."
+            </h3>
+            <div class="flex flex-col items-center">
+                <span class="font-bold tracking-widest uppercase text-sm">Google Reviews</span>
+                <div class="flex gap-1 mt-2 text-chef-gold">
+                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-chef-charcoal relative">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-16">
+                <!-- Info -->
+                <div class="lg:w-1/3 reveal">
+                    <h2 class="text-3xl font-serif mb-8">Reservations & <br>Inquiries</h2>
+                    <p class="text-chef-gray mb-10">
+                        For private dining events, press inquiries, or table reservations, please contact our team directly.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <i data-lucide="map-pin" class="text-chef-gold mt-1"></i>
+                            <div>
+                                <h4 class="text-white font-bold mb-1">Location</h4>
+                                <p class="text-chef-gray text-sm">4 Church Road,<br>Greyton, Western Cape</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i data-lucide="mail" class="text-chef-gold mt-1"></i>
+                            <div>
+                                <h4 class="text-white font-bold mb-1">Email</h4>
+                                <p class="text-chef-gray text-sm">chef.lucy.blue@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i data-lucide="phone" class="text-chef-gold mt-1"></i>
+                            <div>
+                                <h4 class="text-white font-bold mb-1">Phone</h4>
+                                <p class="text-chef-gray text-sm">072 993 6050</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-12 flex gap-4">
+                        <a href="https://www.instagram.com/chaos_chef" class="w-10 h-10 border border-white/20 rounded-full flex items-center justify-center hover:bg-chef-gold hover:border-chef-gold hover:text-black transition-all">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a href="https://www.facebook.com/mark.gastronomic" class="w-10 h-10 border border-white/20 rounded-full flex items-center justify-center hover:bg-chef-gold hover:border-chef-gold hover:text-black transition-all">
+                            <i data-lucide="facebook" class="w-4 h-4"></i>
+                        </a>
+                        <!-- Updated LinkedIn Link and fixed the closing tag -->
+                        <a href="https://www.linkedin.com/in/marki-yuoth-981244302?trk=contact-info" class="w-10 h-10 border border-white/20 rounded-full flex items-center justify-center hover:bg-chef-gold hover:border-chef-gold hover:text-black transition-all">
+                            <i data-lucide="linkedin" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="lg:w-2/3 bg-chef-black p-8 md:p-12 border border-white/5 reveal">
+                    <form class="space-y-6" onsubmit="event.preventDefault(); alert('Thank you. Your inquiry has been received.');">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs uppercase tracking-widest text-chef-gray mb-2">Name</label>
+                                <input type="text" class="w-full bg-transparent border-b border-white/20 py-3 text-white focus:outline-none focus:border-chef-gold transition-colors" placeholder="John Doe">
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase tracking-widest text-chef-gray mb-2">Phone</label>
+                                <input type="tel" class="w-full bg-transparent border-b border-white/20 py-3 text-white focus:outline-none focus:border-chef-gold transition-colors" placeholder="+1 (555) 000-0000">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-chef-gray mb-2">Email Address</label>
+                            <input type="email" class="w-full bg-transparent border-b border-white/20 py-3 text-white focus:outline-none focus:border-chef-gold transition-colors" placeholder="john@example.com">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-chef-gray mb-2">Message / Request</label>
+                            <textarea rows="4" class="w-full bg-transparent border-b border-white/20 py-3 text-white focus:outline-none focus:border-chef-gold transition-colors resize-none" placeholder="Tell us about your event or reservation..."></textarea>
+                        </div>
+                        <button type="submit" class="bg-chef-gold text-chef-black px-10 py-4 font-bold tracking-widest uppercase hover:bg-white transition-colors duration-300 w-full md:w-auto mt-4">
+                            Send Inquiry
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black py-8 border-t border-white/10 text-center text-chef-gray text-xs tracking-widest uppercase">
+        <p>&copy; 2024 Executive Chef Mikealson. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Trigger reveal on load
+        reveal();
+    </script>
+</body>
+</html>
